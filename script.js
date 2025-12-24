@@ -6,8 +6,19 @@ let arr = Array.from(buttons);
 arr.forEach(button => {
     button.addEventListener('click', (e) =>{
         if(e.target.innerHTML == '='){
-            string = eval(string);
-            input.value = string;
+            try {
+                if(string === "" || string === null) {
+                    input.value = "0";
+                    string = "";
+                    return;
+                }
+                string = eval(string);
+                string = String(string);
+                input.value = string;
+            } catch(error) {
+                input.value = "Error";
+                string = "";
+            }
         }
 
         else if(e.target.innerHTML == 'AC'){
@@ -15,6 +26,7 @@ arr.forEach(button => {
             input.value = string;
         }
         else if(e.target.innerHTML == 'DEL'){
+            string = String(string);
             string = string.substring(0, string.length-1);
             input.value = string;
         }
